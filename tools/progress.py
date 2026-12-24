@@ -20,7 +20,7 @@ def main() -> int:
     parser.add_argument("--write", action="store_true", help="rewrite the section in README.md")
     arguments = parser.parse_args()
     starts = set(image.function_starts(arguments.image.read_bytes()))
-    symbols = (ROOT / "config/symbols/main.txt").read_text()
+    symbols = (ROOT / "config/symbols/kingdom_battle.txt").read_text()
     named = {int(text, 16) for text in re.findall(r"^\w+ = (0x[0-9a-f]+); // type:func\b", symbols, re.MULTILINE)}
     if unknown := named - starts:
         raise SystemExit("not function starts: " + ", ".join(map(hex, sorted(unknown))))

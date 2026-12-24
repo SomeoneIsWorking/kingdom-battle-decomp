@@ -1,7 +1,7 @@
 # Addresses are offsets in the loaded module, whose sections are laid out from 0.
 [[image]]
 name = "main"
-symbols = "config/symbols/main.txt"
+symbols = "config/symbols/kingdom_battle.txt"
 sections = [
   { name = ".text", start = 0, size = 0x1b5c924, execute = true },
   { name = ".rodata", start = 0x1b5d000, size = 0x124b2d6, execute = false },
