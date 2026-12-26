@@ -21,26 +21,30 @@ class Reader:
             raise SystemExit("not a graph: it does not start with BVM")
         self.raw = raw
         self.at = len(MAGIC)
-        self.strings = [self.take(self.number()).decode("latin-1") for _ in range(self.number())]
+        self.strings = [self.take(self.count()).decode("latin-1") for _ in range(self.count())]
 
     def take(self, count: int) -> bytes:
         self.at += count
         return self.raw[self.at - count : self.at]
 
-    def number(self) -> int:
-        """The top two bits of the first byte say how many follow; signed when any does."""
+    def packed(self) -> tuple[int, int]:
+        """A number and its bits; the top two bits of the first byte say how many bytes follow."""
         first = self.take(1)[0]
-        if first < 0x40:
-            return first
         more = (1 << (first >> 6)) - 1
-        bits = 6 + 8 * more
-        value = (first & 0x3F) | int.from_bytes(self.take(more), "little") << 6
-        return value - (1 << bits) if value >> (bits - 1) else value
+        return (first & 0x3F) | int.from_bytes(self.take(more), "little") << 6, 6 + 8 * more
+
+    def count(self) -> int:
+        return self.packed()[0]
+
+    def number(self) -> int:
+        """Signed when more than one byte long."""
+        value, bits = self.packed()
+        return value - (1 << bits) if bits > 6 and value >> (bits - 1) else value
 
     def value(self):
         tag = self.take(1)[0]
         if tag in (0, 2, 3):
-            return {0: None, 2: False, 3: True}[tag]
+            return {0: None, 2: True, 3: False}[tag]
         if tag == 1:
             return self.table()
         if tag == 4:
@@ -55,13 +59,13 @@ class Reader:
         if tag == 0xC:
             return {"node": self.number(), "pin": self.number()}
         if tag in (0xD, 0xE):
-            return self.strings[self.number()]
+            return self.strings[self.count()]
         if tag in (0xF, 0x10):
             return self.take(16).hex()
         raise SystemExit(f"unknown tag {tag:#x} at {self.at - 1:#x}")
 
     def table(self):
-        listed, paired = self.number(), self.number()
+        listed, paired = self.count(), self.count()
         items = [self.value() for _ in range(listed)]
         if not paired:
             return items
