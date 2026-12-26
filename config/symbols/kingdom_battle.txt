@@ -24,6 +24,15 @@ small_size_made = 0x010985f4; // type:label str x8, [sp, #0x68]; bl swapchain_ad
 swapchain_current = 0x010e8ea0; // type:func returns the swapchain
 graphics_mode_ran = 0x00760f88; // type:func once a picture; asks for the console's mode at its tenth call
 docked_size = 0x00760c50; // type:label mov w1, wzr, before swapchain_use_small_size
+drawing_queue = 0x010e9128; // type:func x0 = a function object, w1 = flags, x8 = where the task goes; runs after the drawing queued before it
+drawing_wait = 0x010eb5d0; // type:func x0 = a task of drawing_queue, x1 = the wait's name
+object_release = 0x00f0ecc4; // type:func x0 = a counted object
+g_plain_function = 0x0316b298; // type:data pointer to the operations of function objects that hold a plain pointer
+window_take_picture = 0x01108248; // type:func x0 = the display; makes the window anew for another size and takes its next picture
+draw_commands_open = 0x00fc102c; // type:func begins a stretch of draw commands
+draw_commands_pending = 0x00fc15a4; // type:func whether the picture of the turn before is still to be shown
+draw_commands_send = 0x00fc2594; // type:func w0 = 1, w1 = whether to wait; queues the commands for the drawing
+draw_commands_close = 0x00fc106c; // type:func ends the stretch
 graphics_for_hand = 0x00760ae8; // type:func scene scale and details for the console in the hand
 graphics_for_dock = 0x00760c38; // type:func the same on a television
 docked_scene_scale = 0x00760c90; // type:label fcsel s0, s1, s0, ne: 5/6, or 1 with the option 720p
