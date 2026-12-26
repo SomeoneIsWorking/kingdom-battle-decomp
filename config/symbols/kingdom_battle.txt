@@ -18,6 +18,12 @@ display_size_height = 0x010985a0; // type:label mov w8, #1080, the height of the
 display_size_width = 0x010985ac; // type:label mov w9, #1920, their width
 swapchain_add_small_size = 0x011086b8; // type:func x1 = a second size, 1280x720, for the console in the hand
 swapchain_use_small_size = 0x01108660; // type:func x0 = the swapchain, w1 = whether to use it
+small_size_height = 0x010985e4; // type:label mov x8, #720, lsl #32, the height of the second size
+small_size_width = 0x010985e8; // type:label movk x8, #1280, its width
+small_size_made = 0x010985f4; // type:label str x8, [sp, #0x68]; bl swapchain_add_small_size: the swapchain is new
+swapchain_current = 0x010e8ea0; // type:func returns the swapchain
+graphics_mode_ran = 0x00760f88; // type:func once a picture; asks for the console's mode at its tenth call
+docked_size = 0x00760c50; // type:label mov w1, wzr, before swapchain_use_small_size
 graphics_for_hand = 0x00760ae8; // type:func scene scale and details for the console in the hand
 graphics_for_dock = 0x00760c38; // type:func the same on a television
 docked_scene_scale = 0x00760c90; // type:label fcsel s0, s1, s0, ne: 5/6, or 1 with the option 720p
