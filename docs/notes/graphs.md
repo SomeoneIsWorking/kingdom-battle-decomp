@@ -60,3 +60,18 @@ Menus are graphs of small nodes, `moria/ui/graphs/*.muigraph`. `tools/graph.py` 
 | Whether the row is Credits, for its value and its shift | 1977, 1982 | 2083, 2088 |
 | Whether the row has arrows | 1979 | 2085 |
 | Its name, its value | 1983, 2006 | 2089, 2107 |
+
+## The opening
+
+`boot/boot.muigraph` (242 nodes) shows what comes before the title, one page at a time. Its number is the variable Page Index, which node 107
+(`MultiSelectExecute`, input 1) reads; every page goes on by adding 1 to it.
+
+| Page | Shows | Goes on when |
+|---|---|---|
+| 0 | nothing | its input Is started is set, once the game has loaded enough |
+| 1 | the epilepsy warning, if its input asks for it: 10 s of the graph's timeline | the timeline stops (node 123) |
+| 2 | the Ubisoft film, `video_ubi_logo_1080p.bk2` | the film ends (the last input of node 135) |
+| 3 | the Snowdrop logo: 3.5 s of the timeline | the timeline stops (node 142) |
+| 4 | the game's own picture, then a wheel while the profile loads, then the languages if none was chosen | the output completed is set |
+
+Only pages 0 and 4 wait for something the game needs. Page 1 also gives the output Load Lang From Profile as it ends.

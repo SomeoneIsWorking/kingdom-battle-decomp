@@ -56,3 +56,4 @@ node_loop_index_methods = 0x03144348; // type:data methods of native:ForLoopInde
 node_multi_select_execute_methods = 0x02fcf688; // type:data methods of native:MultiSelectExecute
 node_loc_string_to_string_methods = 0x02db61c8; // type:data methods of native:LocStringtoString
 node_inputs_methods = 0x02f63828; // type:data methods of UI:Inputs
+node_animation_stopped_methods = 0x0313f4e8; // type:data methods of native:GraphAnimationIsStopped
