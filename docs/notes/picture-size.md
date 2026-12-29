@@ -10,3 +10,4 @@
 - `graphics_mode_ran` (0x00760f88) runs once a picture and asks at its tenth call whether the console is docked.
 - The drawing is queued and waited for as in Sparks of Hope (`drawing_queue`, `drawing_wait`), and a picture is shown in the turn after its own:
   `draw_commands_open` to `draw_commands_close`, called in that order at 0x010923ac.
+- **The last passes** of a frame are those of Sparks of Hope (that decomp's note, "From the scene to the picture").
