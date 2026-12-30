@@ -94,6 +94,10 @@ of these pages is node 1968 (2074 in the new page).
 | Versus Mode asks first: whether to ask, its text, confirmed | 1156, 1169, 1166 |
 | Whether 3 s have passed, before which that question takes no answer | 728 |
 
+`StepCounter` says what the title does (node 1023 runs it): 0 waits for the press to start, 1 shows the cards about unlocked add-ons, 2 is the menu, 5 the news after
+the story's end, 6 chooses between those two. After the press node 1041 sets it to 1 when `DLCPopup_GetVersionInfoConditionNotYetShown` (720) has an add-on, else to 6. Confirming
+a card marks it as shown in the save (1098) and goes to 6 after the last (1104).
+
 The question is `new_dlcs_popup.muigraph` (724 nodes); node 668 draws the word beside its confirm button, input 23.
 
 ## The opening
