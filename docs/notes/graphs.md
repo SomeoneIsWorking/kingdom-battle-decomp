@@ -72,6 +72,7 @@ Quit to Main Menu is the last row in every state of the game.
 |---|---|---|
 | How many rows, one node for each state of the game | 293, 302, 323, 326, 327 | 295, 299, 300 |
 | The count is kept (`EntriesNumber`), only while the first page shows | 345, 495, 508, 531, 598 | 349, 558, 607 |
+| Which row is Options, taken to be `EntriesNumber` less 1; its page takes presses only when that row was chosen | 783 | 863 |
 | Which row was chosen | `MultiSelectExecute` 347, 482, 497, 498, 509, 534, 588, 589, 600, 601 | its name, looked up at 282, 283, 290 less 1 |
 | The question before quitting | 464 to 470, by the state of the game | 531 |
 | Whether that is confirmed, which runs `QuitAndSave` | 475 | 537 |
