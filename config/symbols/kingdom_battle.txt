@@ -41,6 +41,8 @@ g_scene_scale = 0x02f231f8; // type:data float
 g_scene_scale_place = 0x0318fa18; // type:data address of the part
 g_scene_scaled_place = 0x03191bc0; // type:data address of the byte that says the part is not the whole
 g_scene_scale_changed_place = 0x03191bc8; // type:data address of the byte that has the render targets made anew
+language_choose = 0x000fabd4; // type:func x0 = the module for languages, w1 = 0 texts, 1 subtitles, 2 voices, w2 = number
+g_language_module_place = 0x0316bfc0; // type:data address of the pointer to the module for languages
 graphics_heap_table = 0x02fd83e8; // type:data five entries of 0x20 bytes: kind, +8 most bytes
 graphics_heap_most_render_targets = 0x02fd8470; // type:data 64 bits, 300 MB: the most bytes of kind 5
 string_assign = 0x00f3d0b8; // type:func x0 = the string (16 bytes, up to 15 letters inside), x1 = the letters
